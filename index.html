@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>藻井之上，对话苍穹 | 汉语交互学习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #fdf6ec;
+            color: #3d3d3d;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #8b4513, #cd853f);
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 18px;
+        }
+        .tab-box {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .tab {
+            padding: 10px 20px;
+            background: #fff;
+            border: 2px solid #cd853f;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .tab.active {
+            background: #cd853f;
+            color: white;
+        }
+        .content {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .content.show {
+            display: block;
+        }
+        h2 {
+            color: #8b4513;
+            margin-bottom: 15px;
+            border-left: 5px solid #cd853f;
+            padding-left: 10px;
+        }
+        h3 {
+            color: #8b4513;
+            margin: 12px 0;
+        }
+        .word-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .word-table th, .word-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        .word-table th {
+            background: #f5e7d3;
+        }
+        .speak-btn {
+            background: #cd853f;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 6px;
+            font-size: 12px;
+        }
+        .qa-box {
+            margin: 20px 0;
+        }
+        .question {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+        .answer {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        .culture-img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 2px solid #cd853f;
+        }
+        .img-title {
+            text-align: center;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+
+        /* 答题系统样式 */
+        .exercise-system {
+            margin-top: 20px;
+        }
+        .ex-item {
+            margin: 18px 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .ex-q {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .ex-input {
+            padding: 6px 10px;
+            width: 220px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-right: 8px;
+        }
+        .ex-radio {
+            margin-right: 6px;
+        }
+        .ex-btn {
+            padding: 6px 12px;
+            background: #cd853f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .ex-result {
+            margin-top: 6px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .correct {
+            color: #28a745;
+        }
+        .wrong {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>藻井之上，对话苍穹</h1>
+            <p>中高级汉语 · 中国传统建筑文化交互学习</p>
+        </header>
+
+        <div class="tab-box">
+            <div class="tab active" data-target="word">词汇学习</div>
+            <div class="tab" data-target="sentence">句型练习</div>
+            <div class="tab" data-target="culture">拓展阅读</div>
+            <div class="tab" data-target="qa">课堂问答</div>
+            <div class="tab" data-target="exercise">综合练习</div>
+        </div>
+
+        <!-- 词汇学习（完整全部） -->
+        <div class="content show" id="word">
+            <h2>一、专业词汇</h2>
+            <table class="word-table">
+                <tr><th>词汇</th><th>拼音</th><th>英文</th><th>发音</th></tr>
+                <tr><td>藻井</td><td>zǎojǐng</td><td>Caisson ceiling</td><td><button class="speak-btn" onclick="speak('藻井，zǎojǐng')">🔊</button></td></tr>
+                <tr><td>苍穹</td><td>cāngqióng</td><td>The firmament</td><td><button class="speak-btn" onclick="speak('苍穹，cāngqióng')">🔊</button></td></tr>
+                <tr><td>穹顶</td><td>qióngdǐng</td><td>Chinese traditional dome</td><td><button class="speak-btn" onclick="speak('穹顶，qióngdǐng')">🔊</button></td></tr>
+                <tr><td>拱券</td><td>gǒngxuàn</td><td>Arch vault</td><td><button class="speak-btn" onclick="speak('拱券，gǒngxuàn')">🔊</button></td></tr>
+                <tr><td>水藻</td><td>shuǐzǎo</td><td>Aquatic algae pattern</td><td><button class="speak-btn" onclick="speak('水藻')">🔊</button></td></tr>
+                <tr><td>星宿</td><td>xīngxiù</td><td>Constellations</td><td><button class="speak-btn" onclick="speak('星宿')">🔊</button></td></tr>
+                <tr><td>覆斗</td><td>fùdǒu</td><td>Inverted bucket caisson</td><td><button class="speak-btn" onclick="speak('覆斗')">🔊</button></td></tr>
+                <tr><td>宝盖</td><td>bǎogài</td><td>Precious canopy</td><td><button class="speak-btn" onclick="speak('宝盖')">🔊</button></td></tr>
+                <tr><td>斗八</td><td>dǒubā</td><td>Octagonal caisson</td><td><button class="speak-btn" onclick="speak('斗八')">🔊</button></td></tr>
+                <tr><td>莲花</td><td>liánhuā</td><td>Lotus pattern</td><td><button class="speak-btn" onclick="speak('莲花')">🔊</button></td></tr>
+                <tr><td>斗拱</td><td>dǒugǒng</td><td>Chinese interlocking brackets</td><td><button class="speak-btn" onclick="speak('斗拱，dǒugǒng')">🔊</button></td></tr>
+                <tr><td>楠木</td><td>nánmù</td><td>Nanmu wood</td><td><button class="speak-btn" onclick="speak('楠木')">🔊</button></td></tr>
+                <tr><td>吊柱</td><td>diàozhù</td><td>Hanging column</td><td><button class="speak-btn" onclick="speak('吊柱')">🔊</button></td></tr>
+                <tr><td>悬链</td><td>xuánliàn</td><td>Ornamental hanging chain</td><td><button class="speak-btn" onclick="speak('悬链')">🔊</button></td></tr>
+                <tr><td>榫卯</td><td>sǔnmǎo</td><td>Mortise and tenon</td><td><button class="speak-btn" onclick="speak('榫卯，sǔnmǎo')">🔊</button></td></tr>
+                <tr><td>金箔</td><td>jīnbó</td><td>Gold leaf</td><td><button class="speak-btn" onclick="speak('金箔')">🔊</button></td></tr>
+                <tr><td>卷云</td><td>juǎnyún</td><td>Scrolling cloud pattern</td><td><button class="speak-btn" onclick="speak('卷云')">🔊</button></td></tr>
+            </table>
+
+            <h2>二、文化词汇</h2>
+            <table class="word-table">
+                <tr><th>词汇</th><th>英文</th><th>发音</th></tr>
+                <tr><td>质朴</td><td>Simple and unadorned</td><td><button class="speak-btn" onclick="speak('质朴')">🔊</button></td></tr>
+                <tr><td>辉煌</td><td>Splendid</td><td><button class="speak-btn" onclick="speak('辉煌')">🔊</button></td></tr>
+                <tr><td>巅峰</td><td>Peak</td><td><button class="speak-btn" onclick="speak('巅峰')">🔊</button></td></tr>
+                <tr><td>璀璨</td><td>Bright and dazzling</td><td><button class="speak-btn" onclick="speak('璀璨')">🔊</button></td></tr>
+                <tr><td>延续</td><td>Continue</td><td><button class="speak-btn" onclick="speak('延续')">🔊</button></td></tr>
+                <tr><td>百花齐放</td><td>A hundred flowers bloom</td><td><button class="speak-btn" onclick="speak('百花齐放')">🔊</button></td></tr>
+                <tr><td>同心共济</td><td>Work together in unity</td><td><button class="speak-btn" onclick="speak('同心共济')">🔊</button></td></tr>
+                <tr><td>延绵千年</td><td>Stretch for thousands of years</td><td><button class="speak-btn" onclick="speak('延绵千年')">🔊</button></td></tr>
+                <tr><td>工匠精神</td><td>Craftsmanship spirit</td><td><button class="speak-btn" onclick="speak('工匠精神')">🔊</button></td></tr>
+                <tr><td>和而不同</td><td>Harmony without uniformity</td><td><button class="speak-btn" onclick="speak('和而不同')">🔊</button></td></tr>
+                <tr><td>和合共生</td><td>Harmony and coexistence</td><td><button class="speak-btn" onclick="speak('和合共生')">🔊</button></td></tr>
+                <tr><td>安然无恙</td><td>Safe and sound</td><td><button class="speak-btn" onclick="speak('安然无恙')">🔊</button></td></tr>
+            </table>
+
+            <h2>三、技术词汇</h2>
+            <table class="word-table">
+                <tr><th>词汇</th><th>英文</th><th>发音</th></tr>
+                <tr><td>收拢</td><td>Gather</td><td><button class="speak-btn" onclick="speak('收拢')">🔊</button></td></tr>
+                <tr><td>承重</td><td>Load-bearing</td><td><button class="speak-btn" onclick="speak('承重')">🔊</button></td></tr>
+                <tr><td>微缩</td><td>Miniaturize</td><td><button class="speak-btn" onclick="speak('微缩')">🔊</button></td></tr>
+                <tr><td>咬合</td><td>Interlock</td><td><button class="speak-btn" onclick="speak('咬合')">🔊</button></td></tr>
+                <tr><td>凹</td><td>Concave</td><td><button class="speak-btn" onclick="speak('凹')">🔊</button></td></tr>
+                <tr><td>凸</td><td>Convex</td><td><button class="speak-btn" onclick="speak('凸')">🔊</button></td></tr>
+                <tr><td>绘制</td><td>Paint</td><td><button class="speak-btn" onclick="speak('绘制')">🔊</button></td></tr>
+            </table>
+        </div>
+
+        <!-- 句型练习 -->
+        <div class="content" id="sentence">
+            <h2>常用句型与翻译</h2>
+            <div class="qa-box">
+                <div class="question">1. 从……到…… <button class="speak-btn" onclick="speak('从罗马万神殿的穹顶，到伊斯兰清真寺的拱券，人类文明对天的敬畏从未改变。')">🔊朗读</button></div>
+                <div class="answer">例句：从罗马万神殿的穹顶，到伊斯兰清真寺的拱券，人类文明对“天”的敬畏从未改变。<br>翻译：From the dome of the Roman Pantheon to the arches of Islamic mosques, human civilization's reverence for "heaven" has never changed.</div>
+
+                <div class="question">2. 既然……那就…… <button class="speak-btn" onclick="speak('既然井里有水能灭火，那就在井的周围画上水藻和莲花。')">🔊朗读</button></div>
+                <div class="answer">例句：既然井里有水能灭火，那就在井的周围画上水藻和莲花。<br>翻译：Since water in the well can put out fires, we paint algae and lotuses around the well.</div>
+
+                <div class="question">3. 比……还…… <button class="speak-btn" onclick="speak('它高4米多，直径约3米，比一层楼还高。')">🔊朗读</button></div>
+                <div class="answer">例句：它高4米多，直径约3米，比一层楼还高。<br>翻译：It is over 4 meters high and about 3 meters in diameter, taller than a floor.</div>
+
+                <div class="question">4. 无论……还是…… <button class="speak-btn" onclick="speak('无论颜色、材料、工艺还是文化符号有多大差异。')">🔊朗读</button></div>
+                <div class="answer">例句：无论颜色、材料、工艺还是文化符号有多大差异。<br>翻译：No matter how different the colors, materials, crafts or cultural symbols are.</div>
+
+                <div class="question">5. 只要……就…… <button class="speak-btn" onclick="speak('只要我们能像这些榫卯和斗拱一样各司其职、相互连接，就能共同承托人类文明的穹顶。')">🔊朗读</button></div>
+                <div class="answer">例句：只要我们能像这些榫卯和斗拱一样各司其职、相互连接，就能共同承托人类文明的穹顶。<br>翻译：As long as we work like these mortise and tenon and brackets, each doing our duty, we can support the dome of human civilization together.</div>
+            </div>
+        </div>
+
+        <!-- 拓展阅读（完全按你Word原文） -->
+        <div class="content" id="culture">
+            <h2>拓展阅读：藻井的现代智慧</h2>
+
+            <h3>（1）苏州博物馆</h3>
+            <p>苏州博物馆新馆展厅的屋顶，是贝聿铭对传统藻井的现代诗意转译。他提取了藻井的几何骨架与中心精神，以钢构网格和玻璃天窗重新诠释。自然光取代彩绘，成为流动的装饰，让历史的天穹化作一场光与影的当代画卷，实现了“让光线来做设计”的东方智慧。</p>
+
+            <h3>（2）人民大会堂宴会厅</h3>
+            <p>人民大会堂宴会厅的天花板，是对传统藻井一次庄严而辉煌的现代化致敬。设计师以经典的层叠穹隆结构为骨，巧妙融入了现代照明技术——璀璨的中央红星与花瓣状灯环，取代了古典彩绘，让光本身成为最动人的装饰。这既延续了“天人共构”的宇宙图景，又以璀璨温暖的光芒，赋予了国家殿堂时代的气息与磅礴的仪式感，是藻井智慧在新时代的巅峰演绎。</p>
+
+            <h3>（3）春节联欢晚会《年锦图》</h3>
+            <p>2024年春晚的《年锦图》，将传统藻井的圆形层叠结构与吉祥图案，转化为数字时代的视觉盛宴。它以瑞兽、花卉为核，借助现代舞美科技，让藻井从静态穹顶变为舞台中央动态流转的璀璨天幕，实现了从古建智慧到沉浸式艺术表达的华丽转身。</p>
+        </div>
+
+        <!-- 课堂问答 -->
+        <div class="content" id="qa">
+            <h2>课堂互动问答</h2>
+            <div class="qa-box">
+                <div class="question">Q1：藻井为什么常常画水藻、莲花？</div>
+                <div class="answer">A1：古人认为水可以防火，藻井像“井”，画水藻、莲花寓意保护木质建筑不被火灾破坏。</div>
+                <div class="question">Q2：榫卯和斗拱的作用是什么？</div>
+                <div class="answer">A2：榫卯咬合连接，斗拱承重减震，不用钉子也能让建筑坚固。</div>
+                <div class="question">Q3：现代哪些地方用到了藻井智慧？</div>
+                <div class="answer">A3：苏州博物馆、人民大会堂、央视春晚舞台都用了现代藻井设计。</div>
+                <div class="question">Q4：“和合共生”在藻井里体现了什么？</div>
+                <div class="answer">A4：不同图案、结构、色彩和谐搭配，象征和谐共存。</div>
+            </div>
+        </div>
+
+        <!-- 综合练习 · 在线作答系统 -->
+        <div class="content" id="exercise">
+            <h2>综合练习 · 在线作答</h2>
+            <div class="exercise-system">
+                <div class="ex-item">
+                    <div class="ex-q">1. 藻井的主要象征意义是？（单选）</div>
+                    <label><input type="radio" name="q1" value="A" class="ex-radio"> A. 装饰美观</label><br>
+                    <label><input type="radio" name="q1" value="B" class="ex-radio"> B. 防火祈福</label><br>
+                    <label><input type="radio" name="q1" value="C" class="ex-radio"> C. 通风采光</label><br>
+                    <button class="ex-btn" onclick="check(1)">提交答案</button>
+                    <div id="res1" class="ex-result"></div>
+                </div>
+
+                <div class="ex-item">
+                    <div class="ex-q">2. 应县木塔藻井属于哪种形制？（单选）</div>
+                    <label><input type="radio" name="q2" value="A" class="ex-radio"> A. 斗八藻井</label><br>
+                    <label><input type="radio" name="q2" value="B" class="ex-radio"> B. 覆斗藻井</label><br>
+                    <label><input type="radio" name="q2" value="C" class="ex-radio"> C. 圆形藻井</label><br>
+                    <button class="ex-btn" onclick="check(2)">提交答案</button>
+                    <div id="res2" class="ex-result"></div>
+                </div>
+
+                <div class="ex-item">
+                    <div class="ex-q">3. 斗拱的作用是（______），让建筑更稳固。</div>
+                    <input type="text" class="ex-input" id="ans3">
+                    <button class="ex-btn" onclick="check(3)">提交答案</button>
+                    <div id="res3" class="ex-result"></div>
+                </div>
+
+                <div class="ex-item">
+                    <div class="ex-q">4. 榫卯相互（______），不用钉子也很牢固。</div>
+                    <input type="text" class="ex-input" id="ans4">
+                    <button class="ex-btn" onclick="check(4)">提交答案</button>
+                    <div id="res4" class="ex-result"></div>
+                </div>
+
+                <div class="ex-item">
+                    <div class="ex-q">5. 为什么说藻井是“古人与苍穹对话”？（简答关键词）</div>
+                    <input type="text" class="ex-input" id="ans5" style="width:320px;">
+                    <button class="ex-btn" onclick="check(5)">提交答案</button>
+                    <div id="res5" class="ex-result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 标签切换
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.content').forEach(c => c.classList.remove('show'));
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.target).classList.add('show');
+            });
+        });
+
+        // 朗读
+        function speak(text) {
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'zh-CN';
+            window.speechSynthesis.speak(u);
+        }
+
+        // 答题判断
+        function check(qnum) {
+            let res = document.getElementById('res'+qnum);
+            if(qnum===1){
+                let v = document.querySelector('input[name="q1"]:checked');
+                if(!v){res.innerHTML='请选择答案';res.className='ex-result wrong';return;}
+                if(v.value==='B'){res.innerHTML='✅ 正确！';res.className='ex-result correct';}
+                else{res.innerHTML='❌ 错误，正确答案：B';res.className='ex-result wrong';}
+            }
+            if(qnum===2){
+                let v = document.querySelector('input[name="q2"]:checked');
+                if(!v){res.innerHTML='请选择答案';res.className='ex-result wrong';return;}
+                if(v.value==='A'){res.innerHTML='✅ 正确！';res.className='ex-result correct';}
+                else{res.innerHTML='❌ 错误，正确答案：A';res.className='ex-result wrong';}
+            }
+            if(qnum===3){
+                let v = document.getElementById('ans3').value.trim();
+                if(v==='承重'){res.innerHTML='✅ 正确！';res.className='ex-result correct';}
+                else{res.innerHTML='❌ 错误，正确答案：承重';res.className='ex-result wrong';}
+            }
+            if(qnum===4){
+                let v = document.getElementById('ans4').value.trim();
+                if(v==='咬合'){res.innerHTML='✅ 正确！';res.className='ex-result correct';}
+                else{res.innerHTML='❌ 错误，正确答案：咬合';res.className='ex-result wrong';}
+            }
+            if(qnum===5){
+                let v = document.getElementById('ans5').value.trim();
+                if(v.includes('天空')||v.includes('天地')||v.includes('敬畏')||v.includes('连接')){
+                    res.innerHTML='✅ 回答正确！';res.className='ex-result correct';
+                }else{
+                    res.innerHTML='❌ 参考：藻井在屋顶最高处，模仿天空，连接天地、敬畏上天';res.className='ex-result wrong';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
